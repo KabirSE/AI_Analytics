@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Record Rules for Attrition Result -->
+        <record id="rule_ai_attrition_personal" model="ir.rule">
+            <field name="name">AI Attrition: Personal</field>
+            <field name="model_id" ref="model_ai_attrition_result"/>
+            <field name="groups" eval="[(4, ref('perfect_hr_ai_security.group_ai_hr_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_attrition_manager" model="ir.rule">
+            <field name="name">AI Attrition: Team</field>
+            <field name="model_id" ref="model_ai_attrition_result"/>
+            <field name="groups" eval="[(4, ref('perfect_hr_ai_security.group_ai_hr_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_attrition_admin" model="ir.rule">
+            <field name="name">AI Attrition: All</field>
+            <field name="model_id" ref="model_ai_attrition_result"/>
+            <field name="groups" eval="[(4, ref('perfect_hr_ai_security.group_ai_hr_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Record Rules for Performance Result -->
+        <record id="rule_ai_performance_personal" model="ir.rule">
+            <field name="name">AI Performance: Personal</field>
+            <field name="model_id" ref="model_ai_performance_result"/>
+            <field name="groups" eval="[(4, ref('perfect_hr_ai_security.group_ai_hr_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_performance_manager" model="ir.rule">
+            <field name="name">AI Performance: Team</field>
+            <field name="model_id" ref="model_ai_performance_result"/>
+            <field name="groups" eval="[(4, ref('perfect_hr_ai_security.group_ai_hr_manager'))]"/>
+            <field name="domain_force">['|', ('employee_id.user_id', '=', user.id), ('employee_id.parent_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="rule_ai_performance_admin" model="ir.rule">
+            <field name="name">AI Performance: All</field>
+            <field name="model_id" ref="model_ai_performance_result"/>
+            <field name="groups" eval="[(4, ref('perfect_hr_ai_security.group_ai_hr_admin'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Multi-Company Rules -->
+        <record id="rule_ai_attrition_company" model="ir.rule">
+            <field name="name">AI Attrition: Multi-Company</field>
+            <field name="model_id" ref="model_ai_attrition_result"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_performance_company" model="ir.rule">
+            <field name="name">AI Performance: Multi-Company</field>
+            <field name="model_id" ref="model_ai_performance_result"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_recruitment_company" model="ir.rule">
+            <field name="name">AI Recruitment: Multi-Company</field>
+            <field name="model_id" ref="model_ai_recruitment_result"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="rule_ai_skillgap_company" model="ir.rule">
+            <field name="name">AI Skill Gap: Multi-Company</field>
+            <field name="model_id" ref="model_ai_skillgap_result"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+
+    </data>
+</odoo>

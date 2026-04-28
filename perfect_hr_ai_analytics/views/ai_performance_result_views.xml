@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_ai_performance_result_graph" model="ir.ui.view">
+            <field name="name">ai.performance.result.graph</field>
+            <field name="model">ai.performance.result</field>
+            <field name="arch" type="xml">
+                <graph string="Performance Trends" type="line">
+                    <field name="analysis_date" interval="month"/>
+                    <field name="performance_index" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_ai_performance_result_list" model="ir.ui.view">
+            <field name="name">ai.performance.result.list</field>
+            <field name="model">ai.performance.result</field>
+            <field name="arch" type="xml">
+                <list string="Performance &amp; Burnout">
+                    <field name="employee_id"/>
+                    <field name="performance_index" widget="progressbar"/>
+                    <field name="burnout_risk" widget="progressbar" decoration-danger="burnout_risk &gt; 0.7"/>
+                    <field name="bias_score"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_ai_performance_result" model="ir.actions.act_window">
+            <field name="name">Performance Analytics</field>
+            <field name="res_model">ai.performance.result</field>
+            <field name="view_mode">graph,pivot,list,form</field>
+        </record>
+    </data>
+</odoo>

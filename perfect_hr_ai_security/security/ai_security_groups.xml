@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Category for AI HR -->
+        <record id="module_category_ai_hr" model="ir.module.category">
+            <field name="name">AI HR Intelligence</field>
+            <field name="description">Access levels for AI Analytics and Actions</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Group: User (Personal Insights Only) -->
+        <record id="group_ai_hr_user" model="res.groups">
+            <field name="name">AI Viewer (Personal)</field>
+            <field name="category_id" ref="module_category_ai_hr"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Group: Manager (Team/Department Analytics) -->
+        <record id="group_ai_hr_manager" model="res.groups">
+            <field name="name">AI Manager</field>
+            <field name="category_id" ref="module_category_ai_hr"/>
+            <field name="implied_ids" eval="[(4, ref('group_ai_hr_user'))]"/>
+        </record>
+
+        <!-- Group: Admin (Configuration & Full Access) -->
+        <record id="group_ai_hr_admin" model="res.groups">
+            <field name="name">AI Administrator</field>
+            <field name="category_id" ref="module_category_ai_hr"/>
+            <field name="implied_ids" eval="[(4, ref('group_ai_hr_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

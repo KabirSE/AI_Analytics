@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_ai_executive_summary" model="ir.actions.act_window">
+            <field name="name">Executive Summary</field>
+            <field name="res_model">ai.attrition.result</field>
+            <field name="view_mode">graph,pivot,list,form</field>
+            <field name="context">{'search_default_high_risk': 1, 'group_by': 'risk_level'}</field>
+        </record>
+
+        <menuitem id="menu_ai_executive_summary" name="Executive Summary" parent="menu_ai_analytics_root" action="action_ai_executive_summary" sequence="1"/>
+    </data>
+</odoo>

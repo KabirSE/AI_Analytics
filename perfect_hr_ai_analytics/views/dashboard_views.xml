@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Placeholder for Dashboard Views (could be a board view or client action later) -->
+        <!-- Currently using individual actions in menus -->
+    </data>
+</odoo>

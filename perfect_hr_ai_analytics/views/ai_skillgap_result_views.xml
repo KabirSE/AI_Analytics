@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_ai_skillgap_result_graph" model="ir.ui.view">
+            <field name="name">ai.skillgap.result.graph</field>
+            <field name="model">ai.skillgap.result</field>
+            <field name="arch" type="xml">
+                <graph string="Skill Readiness" type="bar">
+                    <field name="target_role_id"/>
+                    <field name="readiness_score" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_ai_skillgap_result_list" model="ir.ui.view">
+            <field name="name">ai.skillgap.result.list</field>
+            <field name="model">ai.skillgap.result</field>
+            <field name="arch" type="xml">
+                <list string="Skill Gaps">
+                    <field name="employee_id"/>
+                    <field name="target_role_id"/>
+                    <field name="readiness_score" widget="progressbar"/>
+                    <field name="missing_skills"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_ai_skillgap_result" model="ir.actions.act_window">
+            <field name="name">Skill Gap Analysis</field>
+            <field name="res_model">ai.skillgap.result</field>
+            <field name="view_mode">graph,list,form</field>
+        </record>
+    </data>
+</odoo>

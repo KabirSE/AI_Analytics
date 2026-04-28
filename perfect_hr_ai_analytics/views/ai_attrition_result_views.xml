@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Graph View -->
+        <record id="view_ai_attrition_result_graph" model="ir.ui.view">
+            <field name="name">ai.attrition.result.graph</field>
+            <field name="model">ai.attrition.result</field>
+            <field name="arch" type="xml">
+                <graph string="Attrition Risk Analysis" type="bar">
+                    <field name="risk_level"/>
+                    <field name="risk_score" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Pivot View -->
+        <record id="view_ai_attrition_result_pivot" model="ir.ui.view">
+            <field name="name">ai.attrition.result.pivot</field>
+            <field name="model">ai.attrition.result</field>
+            <field name="arch" type="xml">
+                <pivot string="Attrition Risk Heatmap">
+                    <field name="employee_id" type="row"/>
+                    <field name="analysis_date" type="col" interval="month"/>
+                    <field name="risk_score" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_ai_attrition_result_list" model="ir.ui.view">
+            <field name="name">ai.attrition.result.list</field>
+            <field name="model">ai.attrition.result</field>
+            <field name="arch" type="xml">
+                <list string="Attrition Risks" decoration-danger="risk_level == 'Critical'" decoration-warning="risk_level == 'High'">
+                    <field name="employee_id"/>
+                    <field name="risk_score" widget="progressbar"/>
+                    <field name="risk_level" widget="badge" decoration-danger="risk_level == 'Critical'" decoration-warning="risk_level == 'High'" decoration-info="risk_level == 'Medium'" decoration-success="risk_level == 'Low'"/>
+                    <field name="analysis_date"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_ai_attrition_result_form" model="ir.ui.view">
+            <field name="name">ai.attrition.result.form</field>
+            <field name="model">ai.attrition.result</field>
+            <field name="arch" type="xml">
+                <form string="Attrition Risk Detail">
+                    <sheet>
+                        <header>
+                           <field name="risk_level" widget="statusbar" statusbar_visible="Low,Medium,High,Critical"/>
+                        </header>
+                        <div class="oe_title">
+                            <h1><field name="employee_id"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="analysis_date"/>
+                                <field name="risk_score"/>
+                            </group>
+                            <group>
+                                <field name="key_factors"/>
+                                <field name="recommended_actions"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_ai_attrition_result_search" model="ir.ui.view">
+            <field name="name">ai.attrition.result.search</field>
+            <field name="model">ai.attrition.result</field>
+            <field name="arch" type="xml">
+                <search string="Search Attrition Risks">
+                    <field name="employee_id"/>
+                    <filter name="high_risk" string="High Risk" domain="[('risk_level', 'in', ['High', 'Critical'])]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Risk Level" name="group_risk_level" context="{'group_by': 'risk_level'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_ai_attrition_result" model="ir.actions.act_window">
+            <field name="name">Attrition Analytics</field>
+            <field name="res_model">ai.attrition.result</field>
+            <field name="view_mode">graph,pivot,list,form</field>
+            <field name="context">{'search_default_high_risk': 1}</field>
+        </record>
+    </data>
+</odoo>

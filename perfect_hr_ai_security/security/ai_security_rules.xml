@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Record rules for AI models are defined in their respective modules
+             (perfect_hr_ai_analytics) to avoid circular dependency issues. -->
+    </data>
+</odoo>

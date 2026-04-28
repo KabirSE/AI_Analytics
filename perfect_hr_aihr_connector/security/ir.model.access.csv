@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_aihr_config_admin,aihr.config.admin,model_aihr_config,perfect_hr_ai_security.group_ai_hr_admin,1,1,1,1
+access_aihr_config_manager,aihr.config.manager,model_aihr_config,perfect_hr_ai_security.group_ai_hr_manager,1,0,0,0
+access_aihr_request_log_manager,aihr.request.log.manager,model_aihr_request_log,perfect_hr_ai_security.group_ai_hr_manager,1,0,0,0
+access_aihr_request_log_admin,aihr.request.log.admin,model_aihr_request_log,perfect_hr_ai_security.group_ai_hr_admin,1,1,1,1

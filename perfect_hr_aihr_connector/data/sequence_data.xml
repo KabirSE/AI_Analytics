@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence for API Request Logs -->
+        <record id="seq_aihr_request_log" model="ir.sequence">
+            <field name="name">AI HR Request Log</field>
+            <field name="code">aihr.request.log</field>
+            <field name="prefix">AIHR-</field>
+            <field name="padding">6</field>
+        </record>
+    </data>
+</odoo>

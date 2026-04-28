@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Use the Root Menu defined in Connector -->
+        <menuitem id="menu_ai_analytics_root" name="Analytics" parent="perfect_hr_aihr_connector.menu_ai_hr_root" sequence="10"/>
+
+        <menuitem id="menu_ai_attrition" name="Attrition Risk" parent="menu_ai_analytics_root" action="action_ai_attrition_result" sequence="10"/>
+        <menuitem id="menu_ai_recruitment" name="Recruitment Match" parent="menu_ai_analytics_root" action="action_ai_recruitment_result" sequence="20"/>
+        <menuitem id="menu_ai_performance" name="Performance" parent="menu_ai_analytics_root" action="action_ai_performance_result" sequence="30"/>
+        <menuitem id="menu_ai_skillgap" name="Skill Gaps" parent="menu_ai_analytics_root" action="action_ai_skillgap_result" sequence="40"/>
+    </data>
+</odoo>

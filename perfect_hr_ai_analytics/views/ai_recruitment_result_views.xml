@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_ai_recruitment_result_graph" model="ir.ui.view">
+            <field name="name">ai.recruitment.result.graph</field>
+            <field name="model">ai.recruitment.result</field>
+            <field name="arch" type="xml">
+                <graph string="Recruitment Matching" type="bar">
+                    <field name="job_id"/>
+                    <field name="match_score" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="view_ai_recruitment_result_list" model="ir.ui.view">
+            <field name="name">ai.recruitment.result.list</field>
+            <field name="model">ai.recruitment.result</field>
+            <field name="arch" type="xml">
+                <list string="Candidate Matching">
+                    <field name="job_id"/>
+                    <field name="applicant_id"/>
+                    <field name="match_score" widget="progressbar"/>
+                    <field name="interview_sentiment"/>
+                    <field name="bias_flag" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_ai_recruitment_result" model="ir.actions.act_window">
+            <field name="name">Recruitment Intelligence</field>
+            <field name="res_model">ai.recruitment.result</field>
+            <field name="view_mode">graph,list,form</field>
+        </record>
+    </data>
+</odoo>

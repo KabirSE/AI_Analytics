@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_run_recruitment_analysis" model="ir.actions.server">
+            <field name="name">Run AI Matching</field>
+            <field name="model_id" ref="hr.model_hr_job"/>
+            <field name="binding_model_id" ref="hr.model_hr_job"/>
+            <field name="state">code</field>
+            <field name="code">
+for record in records:
+    env['ai.analysis.manager'].run_recruitment_analysis(job_id=record.id)
+            </field>
+        </record>
+    </data>
+</odoo>

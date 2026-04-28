@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_attrition_user,ai.attrition.user,model_ai_attrition_result,perfect_hr_ai_security.group_ai_hr_user,1,0,0,0
+access_ai_attrition_manager,ai.attrition.manager,model_ai_attrition_result,perfect_hr_ai_security.group_ai_hr_manager,1,1,1,1
+access_ai_recruitment_user,ai.recruitment.user,model_ai_recruitment_result,perfect_hr_ai_security.group_ai_hr_user,1,0,0,0
+access_ai_recruitment_manager,ai.recruitment.manager,model_ai_recruitment_result,perfect_hr_ai_security.group_ai_hr_manager,1,1,1,1
+access_ai_performance_user,ai.performance.user,model_ai_performance_result,perfect_hr_ai_security.group_ai_hr_user,1,0,0,0
+access_ai_performance_manager,ai.performance.manager,model_ai_performance_result,perfect_hr_ai_security.group_ai_hr_manager,1,1,1,1
+access_ai_skillgap_user,ai.skillgap.user,model_ai_skillgap_result,perfect_hr_ai_security.group_ai_hr_user,1,0,0,0
+access_ai_skillgap_manager,ai.skillgap.manager,model_ai_skillgap_result,perfect_hr_ai_security.group_ai_hr_manager,1,1,1,1
+access_ai_analysis_manager_admin,ai.analysis.manager.admin,model_ai_analysis_manager,perfect_hr_ai_security.group_ai_hr_admin,1,1,1,1
